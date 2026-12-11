@@ -1,47 +1,56 @@
-# Web Scraping and Data Extraction using Python
+# Python Web Scraping and Data Extraction
 
-## Project Overview
-A Python-based web scraping project that extracts book information from [Books to Scrape](https://books.toscrape.com/), a website designed for practicing web scraping.
+A Python web scraping project that collects book information from [Books to Scrape](https://books.toscrape.com/), a practice website built for learning web scraping.
 
-The scraper navigates multiple pages, collects structured book information, and exports the results into CSV and JSON formats.
+The scraper navigates through the catalogue pages, extracts structured book details, and exports the collected records into CSV and JSON files.
 
 ## Features
-- Extracts book titles, prices, ratings, and availability.
-- Supports multi-page scraping.
-- Uses Requests to retrieve webpage content.
-- Uses BeautifulSoup to parse HTML.
-- Exports scraped records into CSV and JSON files.
+
+- Scrapes book titles, prices, ratings, and availability.
+- Handles multi-page catalogue navigation.
+- Uses a reusable Requests session with a timeout.
+- Handles request errors gracefully.
+- Parses webpage content with BeautifulSoup.
+- Exports the results to CSV and JSON formats.
 
 ## Technologies Used
-- Python
-- Requests
-- BeautifulSoup4
-- CSV
-- JSON
+
+- **Python** — core programming language
+- **Requests** — sending HTTP requests
+- **BeautifulSoup4** — HTML parsing
+- **CSV and JSON** — structured data export
 
 ## Project Structure
 
 ```text
-Task-1-Web-Scraping/
+Datheon-Web-Scraping/
 ├── data/
 │   ├── books.csv
 │   └── books.json
+├── screenshots/
+│   ├── screenshot-1.jpg
+│   ├── screenshot-2.jpg
+│   └── screenshot-3.jpg
 ├── scraper.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
-## Installation
+## Getting Started
 
-1. Clone the repository.
-2. Create a virtual environment:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Kevin-S1608/Datheon-Web-Scraping.git
+cd Datheon-Web-Scraping
+```
+
+### 2. Create and activate a virtual environment
 
 ```bash
 python -m venv venv
 ```
-
-3. Activate the environment.
 
 Windows PowerShell:
 
@@ -49,13 +58,13 @@ Windows PowerShell:
 .\venv\Scripts\Activate.ps1
 ```
 
-4. Install dependencies:
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run the Project
+### 4. Run the scraper
 
 ```bash
 python scraper.py
@@ -63,21 +72,35 @@ python scraper.py
 
 ## Output
 
-The scraper successfully collected **1,000 book records** and generated:
+The project collected **1,000 book records** and generated:
 
 - `data/books.csv`
 - `data/books.json`
 
-Each record contains the book title, price, availability, and rating.
+Each record includes the book title, price, availability, and rating.
+
+## Project Screenshots
+
+### 1. Scraper Execution
+
+![Scraper execution](screenshots/screenshot-1.jpg)
+
+### 2. Scraped Data Preview
+
+![Scraped data preview](screenshots/screenshot-2.jpg)
+
+### 3. Generated Output Files
+
+![Generated output files](screenshots/screenshot-3.jpg)
 
 ## Learning Outcomes
 
-- Understanding HTTP requests.
-- Extracting information from HTML.
+- Understanding HTTP requests and responses.
+- Extracting information from HTML pages.
 - Working with pagination.
-- Processing structured data.
-- Exporting datasets using CSV and JSON.
+- Handling request failures.
+- Saving structured data in CSV and JSON formats.
 
 ## Disclaimer
 
-This project uses Books to Scrape, a website intended for educational web scraping practice.
+This project uses [Books to Scrape](https://books.toscrape.com/), a website intended for educational web scraping practice.

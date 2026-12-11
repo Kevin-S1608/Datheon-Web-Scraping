@@ -1,49 +1,57 @@
-
-import requests
-from bs4 import BeautifulSoup
 import csv
 import json
 import os
 
+import requests
+from bs4 import BeautifulSoup
+
 BASE_URL = "https://books.toscrape.com/"
+TIMEOUT = 15
+
 
 def scrape_books():
     books = []
     page = 1
 
-    while True:
-        url = f"{BASE_URL}catalogue/page-{page}.html"
+    # Reuse one session for requests across catalogue pages.
+    with requests.Session() as session:
+        session.headers.update({
+            "User-Agent": "Mozilla/5.0 (compatible; EducationalBookScraper/1.0)"
+        })
 
-        print(f"Scraping page {page}...")
+        while True:
+            url = f"{BASE_URL}catalogue/page-{page}.html"
+            print(f"Scraping page {page}...")
 
-        response = requests.get(url, timeout=15)
+            try:
+                response = session.get(url, timeout=TIMEOUT)
+                response.raise_for_status()
+            except requests.RequestException as error:
+                print(f"Request failed while scraping page {page}: {error}")
+                break
 
-        if response.status_code != 200:
-            break
+            soup = BeautifulSoup(response.text, "html.parser")
+            book_items = soup.select("article.product_pod")
 
-        soup = BeautifulSoup(response.text, "html.parser")
-        book_items = soup.select("article.product_pod")
+            if not book_items:
+                break
 
-        if not book_items:
-            break
+            for item in book_items:
+                title = item.h3.a["title"]
+                price = item.select_one(".price_color").get_text(strip=True)
+                availability = item.select_one(
+                    ".availability"
+                ).get_text(strip=True)
+                rating = item.select_one(".star-rating")["class"][1]
 
-        for item in book_items:
-            title = item.h3.a["title"]
-            price = item.select_one(".price_color").get_text(strip=True)
-            availability = item.select_one(
-                ".availability"
-            ).get_text(strip=True)
+                books.append({
+                    "title": title,
+                    "price": price,
+                    "availability": availability,
+                    "rating": rating
+                })
 
-            rating = item.select_one(".star-rating")["class"][1]
-
-            books.append({
-                "title": title,
-                "price": price,
-                "availability": availability,
-                "rating": rating
-            })
-
-        page += 1
+            page += 1
 
     return books
 
